@@ -8,7 +8,7 @@ public class MineSweeper {
 
      void run() {
         //degiskenlerin tanimi
-
+        boolean oyunDevam = true;
 
         // programin acilisi ve kullanicidan matris istenmesi
 
@@ -16,79 +16,100 @@ public class MineSweeper {
          int satir = inp.nextInt();
          int sutun = inp.nextInt();
 
-         String[][] matris = new String[satir][sutun];
+         int hucreSayisi = satir *sutun;
+
+         int mayinSayisi = hucreSayisi/4;
+         int hucreMayinBilgi = 0;
+
+         String[][] mayinliMatris = new String[satir][sutun]; // gerçek mayınlar burada
+         String[][] oyunMatris = new String[satir][sutun];    // oyuncunun gördüğü alan
 
          // matrisi doldur
          for (int i=0; i< satir; i++){
              for(int j=0; j<sutun; j++) {
-                 matris[i][j] = "-";
+                 mayinliMatris[i][j] = "-";
+                 oyunMatris[i][j] = "-";
+
              }
          }
 
+
+
          //matrisi yazdir
-         printMatris(matris);
+          printMatris(oyunMatris);
 
 
          // mayinlarin hesaplanmasi ve eklenmesi
 
             // rastgele eleman secme
-            int[] konum = SelectFromMatris(matris);
+                // loop ile mayin sayisini hesaplama
+                for(int i=0; i< mayinSayisi; i++){
 
-             int mayinX = konum[0];
-             int mayinY = konum[1];
+                    int[] konum = SelectFromMatris(mayinliMatris);
 
+                    int mayinX = konum[0];
+                    int mayinY = konum[1];
 
+                   // System.out.println("Random mayin konumu :" + mayinX + " " + mayinY);
+                   //  System.out.println("Deger : " + matris[mayinX][mayinY]);
 
-
-
-
-         System.out.println("Random mayin konumu :" + mayinX + " " + mayinY);
-            System.out.println("Deger : " + matris[mayinX][mayinY]);
-
-            // rastgele secilen elemanin degeri degistirme (mayin yapma)
-            matris[mayinX][mayinY] = "*";
-            System.out.println("Deger : " + matris[mayinX][mayinY]);
-
-
-             //matrisi yazdir ( yeniden yazdiriyoruz ama bu sefer mayinlar yerini aliyor)
-             printMatris(matris);
-
-         int[] konum = SelectFromMatris(matris);
-
-         int mayinX = konum[0];
-         int mayinY = konum[1];
-
-         System.out.println("Random mayin konumu :" + mayinX + " " + mayinY);
-         System.out.println("Deger : " + matris[mayinX][mayinY]);
-
-         // rastgele secilen elemanin degeri degistirme (mayin yapma)
-         matris[mayinX][mayinY] = "*";
-         System.out.println("Deger : " + matris[mayinX][mayinY]);
-
-
-         //matrisi yazdir ( yeniden yazdiriyoruz ama bu sefer mayinlar yerini aliyor)
-         printMatris(matris);
-
-
-
-
-        // mayin tarlasi
+                    // rastgele secilen elemanin degeri degistirme (mayin yapma)
+                    mayinliMatris[mayinX][mayinY] = "*";
+                }
 
 
 
         // oyuncuya saklanarak mayinlarin gosterilmesi
+         //--  bunu saglamak icin ustteki mayinli tarla bastirilmaz ilk olan bastirilir--
+
+
 
 
         //-----------------------OYNANIS------------------
 
 
         // kullanicidan kutucuk alma
+         System.out.println("Lutfen kutucuk seciniz  (X,Y) : ");
+         satir = inp.nextInt();
+         sutun = inp.nextInt();
+
 
         // mayin  secildi ise patlat - LOSE
+         while(oyunDevam) {
+             if (mayinliMatris[satir][sutun].equals("*")) {
+                 System.out.println("MAYINA BASTINIZ");
+                 System.out.println("GAME OVER");
+                 printMatris(mayinliMatris);
+                 oyunDevam = false;
+             } else {
 
 
-        // mayin yok ise etraftaki mayinlara gore tepki ver - CONTINUE
+                 for(int i = satir-1; i<= satir+1; i++  ){
+                     for(int j=sutun-1; j<= sutun+1; j++){
 
+                         //eger hucre disinda ise zaten mayin olamaz bozulmadan pas gec
+                         if (i < 0 || i >= mayinliMatris.length || j < 0 || j >= mayinliMatris[0].length) {
+                             continue;
+                         }
+                         if(mayinliMatris[i][j].equals("*")){
+
+                             hucreMayinBilgi++;
+                         }
+
+
+                     }
+                     oyunMatris[satir][sutun] = String.valueOf(hucreMayinBilgi);
+                 }
+                 printMatris(oyunMatris);
+                 System.out.println("Lutfen kutucuk seciniz  (X,Y) : ");
+                 satir = inp.nextInt();
+                 sutun = inp.nextInt();
+
+
+
+             }
+
+         }
 
         // mayin kalmadi ise oyunu kazan - WIN
 
